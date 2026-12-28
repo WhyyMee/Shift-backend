@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monthly attendance export</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" tabindex="-1">
+  <h1>Monthly attendance</h1>
+  <p id="status" role="status"></p>
+  <form id="login">
+    <h2>Sign in</h2>
+    <p>Managers and admins only.</p>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button>Sign in</button>
+  </form>
+  <section id="reports" hidden aria-labelledby="reports-title">
+    <h2 id="reports-title" tabindex="-1">Report</h2>
+    <form id="filter">
+      <label for="month">Month (YYYY-MM)</label>
+      <input id="month" required pattern="\d{4}-(0[1-9]|1[0-2])" inputmode="numeric" value="2026-11">
+      <button>Show report</button>
+      <button type="button" id="download">Download CSV</button>
+    </form>
+    <div class="scroll" role="region" aria-labelledby="caption" tabindex="0">
+      <table>
+        <caption id="caption">Hours by staff member</caption>
+        <thead><tr><th scope="col">Name</th><th scope="col">Days</th><th scope="col">Worked (h)</th><th scope="col">Overtime (h)</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

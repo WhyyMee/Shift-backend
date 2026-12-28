@@ -1,0 +1,11 @@
+digraph ER { rankdir=LR; nodesep=0.5; ranksep=1.3; node [shape=plain fontname="Helvetica"]; edge [fontname="Helvetica" fontsize=11 dir=both];
+branches [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#dbeee6"><B>branches</B></TD></TR><TR><TD ALIGN="LEFT">PK id<BR ALIGN="LEFT"/>UQ name<BR ALIGN="LEFT"/>type (gym | yoga)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+users [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#dbeee6"><B>users</B></TD></TR><TR><TD ALIGN="LEFT">PK id<BR ALIGN="LEFT"/>name<BR ALIGN="LEFT"/>UQ email<BR ALIGN="LEFT"/>password_hash<BR ALIGN="LEFT"/>role<BR ALIGN="LEFT"/>FK branch_id (null for admin)<BR ALIGN="LEFT"/>active<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+shifts [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#dbeee6"><B>shifts</B></TD></TR><TR><TD ALIGN="LEFT">PK id<BR ALIGN="LEFT"/>FK user_id<BR ALIGN="LEFT"/>FK branch_id<BR ALIGN="LEFT"/>starts_at (UTC)<BR ALIGN="LEFT"/>ends_at (UTC)<BR ALIGN="LEFT"/>FK created_by<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+attendance [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#dbeee6"><B>attendance</B></TD></TR><TR><TD ALIGN="LEFT">PK id<BR ALIGN="LEFT"/>FK, UQ shift_id<BR ALIGN="LEFT"/>clock_in<BR ALIGN="LEFT"/>clock_out (nullable)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+branches -> users [arrowtail=teeodot arrowhead=crowodot label="employs"];
+branches -> shifts [arrowtail=teetee arrowhead=crowodot label="hosts"];
+users -> shifts [arrowtail=teetee arrowhead=crowodot label="works"];
+users -> shifts [arrowtail=teetee arrowhead=crowodot label="creates"];
+shifts -> attendance [arrowtail=teetee arrowhead=teeodot label="records"];
+}
